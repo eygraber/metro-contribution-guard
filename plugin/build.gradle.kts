@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
@@ -68,6 +69,13 @@ tasks {
   withType<KotlinCompile>().configureEach {
     compilerOptions {
       freeCompilerArgs.set(freeCompilerArgs.get().filterNot { it.startsWith("-Xuse-fir-lt") })
+    }
+  }
+
+  withType<KotlinCompile>().configureEach {
+    compilerOptions {
+      languageVersion.set(KotlinVersion.KOTLIN_2_3)
+      apiVersion.set(KotlinVersion.KOTLIN_2_3)
     }
   }
 
